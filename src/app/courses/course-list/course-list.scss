@@ -1,0 +1,23 @@
+
+
+
+$primary-blue: #0056b3;
+$dark-blue: #002d5b;
+$soft-blue: #e1efff;
+$bg-light: #f0f7ff;
+
+.bg-light-blue, .detail-wrapper {
+  background-color: $bg-light;
+  min-height: 100vh;
+}
+
+.custom-card {
+  transition: transform 0.2s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  &:hover { transform: translateY(-5px); shadow: 0 10px 20px rgba(0,0,0,0.1); }
+}
+
+.text-dark-blue { color: $dark-blue; }
+.text-primary-blue { color: $primary-blue; }
+.bg-soft-blue { background-color: $soft-blue; }

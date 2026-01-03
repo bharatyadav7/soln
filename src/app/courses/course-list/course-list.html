@@ -1,0 +1,93 @@
+<!-- <div class="container-fluid bg-light-blue py-5">
+    <div class="container">
+        <h2 class="text-primary-blue mb-4 fw-bold text-center">Available Courses</h2>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4" *ngFor="let course of courses">
+                <div class="card h-100 border-0 shadow-sm custom-card">
+
+                    <div class="ratio ratio-16x9">
+                        <iframe [src]="getSafeUrl(course.videoUrl)" title="Course Preview" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="card-body bg-white">
+                        <span class="badge rounded-pill bg-soft-blue text-primary mb-2">{{course.category}}</span>
+                        <h5 class="card-title fw-bold text-dark-blue">{{course.title}}</h5>
+                        <p class="card-text text-muted mb-1">
+                            <i class="bi bi-person-fill"></i> {{course.instructor}}
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span [ngClass]="{
+                'text-success': course.level === 'Beginner',
+                'text-warning': course.level === 'Intermediate',
+                'text-danger': course.level === 'Advanced'
+              }" class="fw-semibold small">
+                                ● {{course.level}}
+                            </span>
+                            <button class="btn btn-outline-primary btn-sm px-4"
+                                [routerLink]="['/course-details', course.id]">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+
+<div class="container-fluid bg-light-blue py-5" *ngIf="!courseId">
+  <div class="container">
+    <h2 class="text-primary-blue mb-4 fw-bold text-center">Available Courses</h2>
+
+    <div class="row mb-5 g-3 justify-content-center">
+      <div class="col-md-6">
+        <div class="input-group shadow-sm rounded-pill overflow-hidden border bg-white">
+          <span class="input-group-text bg-white border-0 ps-4"><i class="bi bi-search text-primary"></i></span>
+          <input type="text" class="form-control border-0 py-2 shadow-none" placeholder="Search by title..." [(ngModel)]="searchText" (input)="applyMainFilters()">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select shadow-sm py-2 border-primary-subtle" [(ngModel)]="selectedLevel" (change)="applyMainFilters()">
+          <option value="">All Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4" *ngFor="let course of filteredCourses">
+        <div class="card h-100 border-0 shadow-sm custom-card">
+          <div class="ratio ratio-16x9">
+            <iframe [src]="getSafeUrl(course.videoUrl)" allowfullscreen></iframe>
+          </div>
+          <div class="card-body bg-white text-start">
+            <span class="badge rounded-pill bg-soft-blue text-primary mb-2">{{course.category}}</span>
+            <h5 class="card-title fw-bold text-dark-blue">{{course.title}}</h5>
+            <p class="text-muted mb-3"><i class="bi bi-person-fill"></i> {{course.instructor}}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="small fw-bold text-primary">● {{course.level}}</span>
+              <button class="btn btn-outline-primary btn-sm px-4" [routerLink]="['/course-details', course.id]">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="detail-wrapper py-5" *ngIf="courseId && currentCourse">
+  <div class="container">
+     <button class="btn btn-sm btn-link mb-3 p-0" routerLink="/courses">← Back to Catalog</button>
+     <h1 class="text-dark-blue fw-bold">{{currentCourse.title}}</h1>
+     <p>{{currentCourse.description}}</p>
+     </div>
+</div>
+
+<div class="container py-5 text-center" *ngIf="courseId && !currentCourse">
+  <h2>Course not found</h2>
+  <button class="btn btn-primary mt-3" routerLink="/courses">Return to Catalog</button>
+</div>

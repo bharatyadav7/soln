@@ -1,0 +1,60 @@
+<div class="course-detail-container pb-5">
+  <section class="hero-section text-white py-5 shadow-sm">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/courses" class="text-white-50">Courses</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page">Details</li>
+        </ol>
+      </nav>
+      <h1 class="display-5 fw-bold">{{course.title}}</h1>
+      <p class="lead opacity-75">{{course.description}}</p>
+      <div class="d-flex gap-3 mt-4">
+        <span class="badge bg-white text-primary px-3 py-2">{{course.level}}</span>
+        <span class="text-white-50 small"><i class="bi bi-book me-1"></i> {{course.lessons.length}} Lessons</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container mt-n3">
+    <div class="card border-0 shadow-sm p-3 mb-4">
+      <div class="d-flex justify-content-between mb-1">
+        <span class="small fw-bold text-primary-blue">Course Progress</span>
+        <span class="small fw-bold text-primary-blue">{{ completionPercentage | number:'1.0-0' }}%</span>
+      </div>
+      <div class="progress" style="height: 10px;">
+        <div class="progress-bar bg-primary" role="progressbar" [style.width.%]="completionPercentage"></div>
+      </div>
+    </div>
+
+    <h3 class="text-dark-blue fw-bold mb-4">Course Curriculum</h3>
+    <div class="list-group shadow-sm">
+      <div *ngFor="let lesson of course.lessons; let i = index" 
+           class="list-group-item list-group-item-action d-flex align-items-center p-3 border-start-0 border-end-0"
+           [class.bg-light]="isCompleted(lesson.id)">
+        
+        <div class="me-3">
+          <i class="bi" 
+             [ngClass]="isCompleted(lesson.id) ? 'bi-check-circle-fill text-success' : 'bi-circle text-muted'"
+             style="font-size: 1.5rem;"></i>
+        </div>
+
+        <div class="flex-grow-1">
+          <h6 class="mb-0 fw-bold" [class.text-decoration-line-through]="isCompleted(lesson.id)">
+            {{i + 1}}. {{lesson.title}}
+          </h6>
+          <div class="mt-1">
+            <a href="#" class="btn btn-sm btn-link text-primary p-0 me-3"><i class="bi bi-play-btn me-1"></i>Watch Video</a>
+            <a *ngIf="lesson.pdfUrl" href="#" class="btn btn-sm btn-link text-secondary p-0"><i class="bi bi-file-earmark-pdf me-1"></i>Resources</a>
+          </div>
+        </div>
+
+        <button (click)="toggleComplete(lesson.id)" 
+                class="btn btn-sm"
+                [ngClass]="isCompleted(lesson.id) ? 'btn-outline-secondary' : 'btn-primary'">
+          {{ isCompleted(lesson.id) ? 'Mark Incomplete' : 'Mark as Done' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+/* app.component.css */
+/* Primary Brand Blue */
+.custom-navbar {
+  background: linear-gradient(135deg, #004085 0%, #0056b3 100%);
+}
+
+.custom-footer {
+  background-color: #002d5b;
+}
+
+/* Active Link Highlight */
+.active-link {
+  border-bottom: 2px solid #ffffff;
+}
+
+/* Ensure content fills the screen */
+main {
+  background-color: #f8faff; /* Light blue-white texture */
+}
+
+/* Smooth transitions for links */
+.nav-link {
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #cce5ff !important;
+}

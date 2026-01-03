@@ -1,0 +1,63 @@
+<!-- <app-course-list></app-course-list> -->
+
+<div class="d-flex flex-column min-vh-100">
+  
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-mortarboard-fill me-2"></i>EduBlue
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/courses" routerLinkActive="active-link">Courses</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="my-course" routerLinkActive="active-link">My Learning</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-light text-primary ms-lg-3 px-4 rounded-pill" href="#">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="custom-footer text-white pt-5 pb-3">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold mb-3">EduBlue Portal</h5>
+          <p class="small opacity-75">Providing high-quality mock education interfaces for students worldwide using modern Angular practices.</p>
+        </div>
+        <div class="col-md-4 mb-4 text-md-center">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled small">
+            <li><a href="#" class="text-white-50 text-decoration-none">Terms of Service</a></li>
+            <li><a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+            <li><a href="#" class="text-white-50 text-decoration-none">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4 text-md-end">
+          <h5 class="fw-bold mb-3">Follow Us</h5>
+          <div class="d-flex justify-content-md-end gap-3">
+            <i class="bi bi-facebook fs-5"></i>
+            <i class="bi bi-twitter-x fs-5"></i>
+            <i class="bi bi-linkedin fs-5"></i>
+          </div>
+        </div>
+      </div>
+      <hr class="border-light opacity-25">
+      <div class="text-center mt-3">
+        <p class="small mb-0">&copy; 2026 EduBlue Learning Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</div>

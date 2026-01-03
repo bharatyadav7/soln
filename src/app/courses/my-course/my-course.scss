@@ -1,0 +1,24 @@
+/* enrolled-courses.component.css */
+.text-dark-blue { color: #002d5b; }
+.bg-soft-blue { background-color: #e1efff; }
+.text-light-blue { color: #bbd9f7; }
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 15px;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 86, 179, 0.1) !important;
+}
+
+.progress {
+  background-color: #e9ecef;
+  border-radius: 10px;
+}
+
+.progress-bar {
+  background-color: #0056b3;
+  border-radius: 10px;
+}
